@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  storage_arrera:
+    image: docker.io/library/httpd:alpine
+    container_name: storage_arrera
+    ports:
+      - "9080:80"
+    volumes:
+      - ./storage/directory:/usr/local/apache2/htdocs:ro,z
+    restart: unless-stopped
